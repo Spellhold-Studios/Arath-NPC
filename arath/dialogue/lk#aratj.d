@@ -5399,14 +5399,14 @@ IF ~~ t3.14
 END
 
 IF ~~ t7.1
-  SAY @1817
+  SAY @2164
   = @1818
-  IF ~~ DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",1)~ EXIT
+  IF ~~ DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",1) GiveGoldForce(500) EraseJournalEntry(@1939)~ EXIT
 END
 
 IF ~~ t7.2
   SAY @1819
-  IF ~~ DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",2)~ EXIT
+  IF ~~ DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",2) EraseJournalEntry(@1939)~ EXIT
 END
 
 END
@@ -5510,8 +5510,8 @@ END
 
 IF ~~ t7.4
   SAY @1859
-  ++ @1860 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.5
-  ++ @1861 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.7
+  ++ @1860 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.5
+  ++ @1861 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.7
   ++ @1862 + t7.6
 END
 
@@ -5523,8 +5523,8 @@ END
 IF ~~ t7.6
   SAY @1864
   ++ @1865 + t7.8
-  ++ @1866 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.9
-  ++ @1867 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.5
+  ++ @1866 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.9
+  ++ @1867 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.5
 END
 
 IF ~~ t7.7
@@ -5534,7 +5534,7 @@ END
 
 IF ~~ t7.8
   SAY @1869
-  ++ @1870 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.10
+  ++ @1870 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.10
   ++ @1871 + t7.11
   ++ @1872 + t7.11
 END
@@ -5766,7 +5766,7 @@ END
 
 IF ~~ t8.3
   SAY @1950
-  IF ~~ DO ~SetGlobal("ArathQuest_slavesfight","GLOBAL",1) SetGlobal("LK#AR1_talk","GLOBAL",1) EscapeAreaDestroy(3)~ EXIT
+  IF ~~ DO ~SetGlobal("LK#ArathQuest_slavesfight","GLOBAL",1) SetGlobal("LK#AR1_talk","GLOBAL",1) EscapeAreaDestroy(3)~ EXIT
 END
 
 IF ~~ t8.4
@@ -5849,8 +5849,9 @@ CHAIN IF ~NumTimesTalkedTo(0)~ THEN LK#ARBOS t9
   DO ~SetGlobal("LK#ArathQuest","GLOBAL",9) SetGlobal("LK#AR2_attack","LK#AR2",1) ActionOverride("LK#ARBOS",Enemy())~
 EXIT
 
-CHAIN IF ~Global("LK#ArathQuest","GLOBAL",9)~ THEN LK#ARBOS t10
+CHAIN IF ~Global("LK#ArathQuest","GLOBAL",9) Global("LK#ArathSurrender","LOCALS",0)~ THEN LK#ARBOS t10
   @1981
+  DO ~SetGlobal("LK#ArathSurrender","LOCALS",1)~
   == LK#ARATJ @1982
   == LK#ARBOS @1983
   == LK#ARATJ @1984
@@ -5885,7 +5886,7 @@ END
 
 APPEND LK#ARATJ
 
-IF ~Global("LK#ArathQuest","GLOBAL",9)~ t11
+IF ~Global("LK#ArathQuest","GLOBAL",9) AreaCheck("LK#AR1") OR(2) Dead("LK#ARBOS") Global("LK#ArathQuestInfo","GLOBAL",1)~ t11
   SAY @2003
   = @2004
   IF ~~ DO ~SetGlobal("LK#ArathQuest","GLOBAL",10)~ EXIT

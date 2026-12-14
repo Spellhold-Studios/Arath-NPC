@@ -1211,6 +1211,9 @@ IF
     !See([ENEMY])
     AreaCheck("LK#AR1")
     Global("LK#ArathQuest","GLOBAL",9)
+    OR(2)
+      Dead("LK#ARBOS")
+      Global("LK#ArathQuestInfo","GLOBAL",1)
 THEN
   RESPONSE #100
     MoveToObject(Player1)
