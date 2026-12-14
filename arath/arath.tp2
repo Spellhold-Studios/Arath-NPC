@@ -328,13 +328,6 @@ COPY_EXISTING ~miscbm.itm~ ~override/lk#arbdy.itm~
 COPY ~arath/spells~ ~override~
 
 
-// Adding talk condition to Yoshimo just in case...
-COPY_EXISTING ~yoshimox.dlg~ ~override~
-  DECOMPILE_AND_PATCH BEGIN
-    REPLACE_TEXTUALLY ~Enemy()~ ~SetGlobal("LK#ArathYoshBetray","GLOBAL",1) Enemy()~
-  END
-  BUT_ONLY_IF_IT_CHANGES
-
 // Appends
 APPEND ~interdia.2da~ ~Arath BLK#ARAT BLK#AR25~
    UNLESS ~arath~
