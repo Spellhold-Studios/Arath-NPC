@@ -954,22 +954,37 @@ THEN
     IncrementGlobal("LK#ArathLovetalks","GLOBAL",1)
 END
 
+// Cancel a pending conflict if either relationship changed.
 IF
-    InParty(Myself)
-    Global("LK#ArathInnSex","GLOBAL",2)
-    GlobalLT("LK#ArathSex","GLOBAL",1)
-    OR(2) 
-      Global("LK#ArathRomanceActive","GLOBAL",1)
-      Global("LK#ArathRomanceActive","GLOBAL",2)
+    OR(2)
+      Global("LK#ArathRomKill","GLOBAL",1)
+      Global("LK#ArathRomKill","GLOBAL",2)
+    OR(2)
+      !Global("LK#ArathRomanceActive","GLOBAL",1)
+      GlobalLT("LK#ArathLovetalks","GLOBAL",7)
 THEN
   RESPONSE #100
-    SetGlobal("LK#ArathRomanceActive","GLOBAL",3)
+    SetGlobal("LK#ArathRomKill","GLOBAL",0)
+END
+
+IF
+    OR(2)
+      Global("LK#ArathRomKill","GLOBAL",1)
+      Global("LK#ArathRomKill","GLOBAL",2)
+    !Global("AerieRomanceActive","GLOBAL",2)
+    !Global("AnomenRomanceActive","GLOBAL",2)
+    !Global("JaheiraRomanceActive","GLOBAL",2)
+    !Global("ViconiaRomanceActive","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("LK#ArathRomKill","GLOBAL",0)
 END
 
 // Romance kills
 IF
     InParty(Myself)
     Global("LK#ArathRomanceActive","GLOBAL",1)
+    GlobalGT("LK#ArathLovetalks","GLOBAL",6)
     OR(4)
       Global("AerieRomanceActive","GLOBAL",2)
       Global("AnomenRomanceActive","GLOBAL",2)
@@ -985,6 +1000,12 @@ END
 IF
     InParty(Myself)
     Global("LK#ArathRomanceActive","GLOBAL",1)
+    GlobalGT("LK#ArathLovetalks","GLOBAL",6)
+    OR(4)
+      Global("AerieRomanceActive","GLOBAL",2)
+      Global("AnomenRomanceActive","GLOBAL",2)
+      Global("JaheiraRomanceActive","GLOBAL",2)
+      Global("ViconiaRomanceActive","GLOBAL",2)
     Global("LK#ArathRomKill","GLOBAL",1)
     RealGlobalTimerExpired("LK#ArathRomKillTimer","GLOBAL")
 THEN
@@ -999,6 +1020,13 @@ IF
     !StateCheck(Player1,CD_STATE_NOTVALID)
     CombatCounter(0)
     !See([ENEMY])
+    Global("LK#ArathRomanceActive","GLOBAL",1)
+    GlobalGT("LK#ArathLovetalks","GLOBAL",6)
+    OR(4)
+      Global("AerieRomanceActive","GLOBAL",2)
+      Global("AnomenRomanceActive","GLOBAL",2)
+      Global("JaheiraRomanceActive","GLOBAL",2)
+      Global("ViconiaRomanceActive","GLOBAL",2)
     Global("LK#ArathRomKill","GLOBAL",2)
 THEN
   RESPONSE #100
