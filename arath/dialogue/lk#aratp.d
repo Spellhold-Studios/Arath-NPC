@@ -22,7 +22,7 @@ END
 
 // After slavers killed
 IF ~Global("LK#ArathMet","AR0406",2) Global("LK#ArathJoined","LOCALS",0)~ j.23
-  SAY @216
+  SAY @2106
   ++ @2107 + j.24
   ++ @2108 + j.25
   ++ @2109 + j.26
@@ -128,7 +128,7 @@ END
 IF ~~ LK#ArathReturn_9
   SAY @2144
   = @2145
-  IF ~~ DO ~JoinParty() SetGlobal("LK#ArathJoined","GLOBAL",1) EraseJournalEntry(32084)
+  IF ~~ DO ~JoinParty() SetGlobal("LK#ArathJoined","LOCALS",1) EraseJournalEntry(32084)
 EraseJournalEntry(32085)
 EraseJournalEntry(16351)
 EraseJournalEntry(@1644)
