@@ -1958,12 +1958,12 @@ While we investigated the old slaver stockade, Bylanna's agents found the locati
 @1935 = ~Good. These bastards need to pay.~
 @1936 = ~Mining for Trouble
 
-Investigating the old slaver stockade indeed proved useful. Amongst his father's old documents, Arath found plans for illegal mining operation that he is certain is the one being used. In addition to vital information about the operation, it includes the location of a horde of quicksilver hidden in the stockade. I should tell Bylanna, or see if Hendak is interested in buying it.~
+Investigating the old slaver stockade indeed proved useful. Amongst his father's old documents, Arath found detailed plans for what he believes to be the current illegal mining operation. We also discovered that the slavers have hidden a hoard of quicksilver somewhere in the stockade. I should tell Bylanna, or see if Hendak is interested in buying it.~
 @1937 = ~You bastard. You utter bastard.~
 @1938 = ~Rot in hell.~
 @1939 = ~Mining for Trouble
 
-I told Arath he could deal with his problems himself, after discovering a horde of quicksilver hidden in the slaver stockade. I should see if Hendak is interested in buying it.~
+After discovering a hoard of quicksilver hidden in the slaver stockade, I told Arath he could deal with his problems himself. I should see if Hendak is interested in buying it.~
 @1940 = ~What are ye doin' in here?! Ye ain't allowed in the mine!~
 @1941 = ~You! You've got to help me, they've--~
 @1942 = ~Shut yer trap, ye godsfersaken rat!~
@@ -2021,12 +2021,12 @@ I told Arath he could deal with his problems himself, after discovering a horde 
 @1994 = ~That's what I thought. You're pathetic.~
 @1995 = ~Mining for Trouble
 
-We confronted the slavers in the mine, and encountered an old "friend" of Arath's fathers, who in exchange for his life told Arath that his father was not who Arath thought he was. Once the mine is clear, we should return to the Druid Grove and speak to Archdruid Wreimass.~
+We confronted the slavers in the mine and encountered an old "friend" of Arath's father. In exchange for his life, Haftmund revealed that Arath's father was not the man his son had believed him to be. Once the mine is clear, we should return to the Druid Grove and speak to Archdruid Wreimass.~
 @1996 = ~I submitted! I yielded, you idiots!~
 @1997 = ~Do it quickly, then. DO IT!~
 @1998 = ~Mining for Trouble
 
-We confronted the slavers in the mine, and encountered an old "friend" of Arath's fathers, who attacked us. Once the mine is clear, we should return to the Druid Grove and speak to Archdruid Wreimass.~
+We confronted the slavers in the mine and encountered an old "friend" of Arath's father, who attacked us. Once the mine is clear, we should return to the Druid Grove and speak to Archdruid Wreimass.~
 @1999 = ~Nothing, but for him...~
 @2000 = ~Not good enough. Prepare to die!~
 @2001 = ~Fine. Whatever it is better be good.~
@@ -2167,3 +2167,4 @@ While I had feared for some time that Bodhi's final revenge on me would be to ta
 
 @2161 = ~I like you quite a bit, <CHARNAME>. And to be honest, I'm not really sure how to deal with that. I enjoy talking to you, spending time with you... Hells, I even enjoyed talking about the weather. (grin)~
 @2162 = ~Anyway, I just wanted to say... I'm glad they're gone. It means a lot to me, what you did.~
+@2164 = ~Quicksilver? It may take me a while to find a buyer, but I can give you five hundred gold for your share now.~
