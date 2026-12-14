@@ -54,7 +54,7 @@
 @53   = ~Enough about your father, already! Geez, don't you ever talk about anything else?~
 @54   = ~Come on, let's get going.~
 @55   = ~I swear, I'm not usually this...~
-@56   = ~I didn't actually kill him. It was an infection, I think. I mean, I made the wound, but he musn't have cleaned it, or something must have got in there.~
+@56   = ~I didn't actually kill him. It was an infection, I think. I mean, I made the wound, but he mustn't have cleaned it, or something must have got in there.~
 @57   = ~Gods, this is a bizarre feeling. Alright. There are probably a few potions and such lying around, maybe a bit of gold. Grab those and let's finish this.~
 @58   = ~Point taken.~
 @59   = ~It's weird, I generally never talk about him. I barely think about it, usually.~
@@ -259,7 +259,7 @@
 @258  = ~Yes. No. The fact that the adorable monkey has a chain around its leg!~
 @259  = ~Yes, there are. But this... it symbolizes everything negative about it.~
 @260  = ~Fine.~
-@261  = ~I like a good circus as much as the next man, but this? Caging animals for entertainment? Forcing them to perform for gawking spectactors without a brain in their heads?~
+@261  = ~I like a good circus as much as the next man, but this? Caging animals for entertainment? Forcing them to perform for gawking spectators without a brain in their heads?~
 @262  = ~This is just wrong.~
 @263  = ~It is absolutely wrong, and someone should do something about it.~
 @264  = ~It is. And there's nothing we can do about it.~
@@ -668,7 +668,7 @@
 @667  = ~That's sweet, but I really don't.~
 @668  = ~What's your angle here, Arath?~
 @669  = ~Hardly.~
-@670  = ~No, really! You do. Watching you cast is like watching artist at work.~
+@670  = ~No, really! You do. Watching you cast is like watching an artist at work.~
 @671  = ~Angle? No angle, just genuine appreciation! Is that so hard to believe?~
 @672  = ~Ah well. It was worth a shot.~
 @673  = ~Every time I have to cast something I worry I'll accidentally call lightning down and obliterate us all.~
@@ -820,7 +820,7 @@
 @819  = ~Maybe we can skip the food and get to the interesting part, hmm? (smirk)~
 @820  = ~Then you're in for an educational night, I'd say. Don't worry, <CHARNAME>. I know what I'm doing. You're going to enjoy it, I promise.~
 @821  = ~Alright.  Just be--careful.~
-@822  = ~Then what we we waiting for?~
+@822  = ~Then what are we waiting for?~
 @823  = ~I don't want to do it this way. I don't know you well enough.~
 @824  = ~No. I don't want to do this.~
 @825  = ~I'm not interested in some lengthy chase. I want you. Tonight. I'm not sure how much more specific I can get than that.~
@@ -850,7 +850,7 @@
 @849  = ~It's disgusting. The streets are filled with urchins and cutthroats, there's no culture, no class.~
 @850  = ~I suppose I don't have much to compare it to. I'll take your word for it.~
 @851  = ~Heh. You're right, Athkatla is everything but consistent. Fun, though.~
-@852  = ~The amount of people gets tiring after a while, trust me. Why do you think I left and become a druid? (grin)~
+@852  = ~The amount of people gets tiring after a while, trust me. Why do you think I left and became a druid? (grin)~
 @853  = ~Oh, I don't know if I'd say there's *no* class. I mean, I came from here, after all, and I am *all* class. (grin)~
 @854  = ~You know, I never really thought Athkatla would be central to anything. It's metropolitan, sure, but nothing ever really happens in Amn.~
 @855  = ~Actually, I take that back. A lot happens, but nothing really changes. Then the vampires came along, and, well... you know what's happened since then. And now you're here. It just seems so unlikely.~
@@ -865,7 +865,7 @@
 @864  = ~Hey, I'm not complaining. I'm not sure what I would have done if you hadn't come along, but I'm glad you did.~
 @865  = ~Point?~
 @866  = ~I don't really have a point. Just talking, I suppose.~
-@867  = ~I'm not sure if I've told you, but grew up in the Government District. My father was a lord, we owned a small estate there. I never really liked it much.~
+@867  = ~I'm not sure if I've told you, but I grew up in the Government District. My father was a lord, we owned a small estate there. I never really liked it much.~
 @868  = ~I guess it's not so bad here, really. I mean, apart from the rubbish, and the corruption, and... well, okay, maybe it's not great, but it's home. Or at least, it was.~
 @869  = ~What happened? What made you leave?~
 @870  = ~Home is where the heart is, so your real home's in your chest, I suppose.~
@@ -1039,7 +1039,7 @@
 @1038 = ~Not really, but... well. I was curious about what she was like growing up, considering everything.~
 @1039 = ~Sure. No problem.~
 @1040 = ~I know what you mean. No problem.~
-@1041 = ~I always wanted a sibling as a kid. I was an only child, obviously. My father was always fairly busy, and my mother died when I was fairly young, so I was mainly raised by the myself.~
+@1041 = ~I always wanted a sibling as a kid. I was an only child, obviously. My father was always fairly busy, and my mother died when I was fairly young, so I more or less raised myself.~
 @1042 = ~And the maids, of course. But I always wanted a sibling. Though really, in retrospect, I think I liked the idea of having a sibling more than I would have liked the reality of it.~
 @1043 = ~Trust me when I say, you are completely correct in that assumption.~
 @1044 = ~Siblings can be a pain, but... at the end of the day, it's worth it to have someone at your back.~
@@ -1171,8 +1171,8 @@
 @1170 = ~Uh. What is it, first?~
 @1171 = ~Why should I?~
 @1172 = ~Not a chance.~
-@1173 = ~It's a drought intended to make you feel a little better. You're not eating right, you're not drinking enough water, you're...~
-@1174 = ~It's a drought intended to make you feel a little better. You're not eating right, you're not drinking enough water, you're... just drink it, okay?~
+@1173 = ~It's a draught intended to make you feel a little better. You're not eating right, you're not drinking enough water, you're...~
+@1174 = ~It's a draught intended to make you feel a little better. You're not eating right, you're not drinking enough water, you're... just drink it, okay?~
 @1175 = ~Fine, fine! Sheesh. No need to get so touchy.~
 @1176 = ~Alright. For you.~
 @1177 = ~If it'll make you stop whining, sure.~
@@ -1244,7 +1244,7 @@
 @1243 = ~If it helps, I know I *don't*. So that simplifies things for you enormously.~
 @1244 = ~I... I could be. I don't know.~
 @1245 = ~I'm... I. That does... simplify things. Okay. Fine. I guess that's it then.~
-@1246 = ~I've never done this before. A relationship, I mean. I don't know how it works. And that just... I don't like not knowing. I've... I'ver never let it get this far before.~
+@1246 = ~I've never done this before. A relationship, I mean. I don't know how it works. And that just... I don't like not knowing. I've... I've never let it get this far before.~
 @1247 = ~I don't know why. Well, I do, but it's... I don't know, it probably sounds ridiculous.~
 @1248 = ~Somehow, I doubt that.~
 @1249 = ~Don't worry, if it is, I'll let you know.~
@@ -1426,7 +1426,7 @@
 @1425 = ~Anything as long as it contains plenty of alcohol.~
 @1426 = ~An ale would go down great right about now.~
 @1427 = ~Surprise me.~
-@1428 = ~A glass of one is probably not such a bad idea.~
+@1428 = ~A glass of wine is probably not such a bad idea.~
 @1429 = ~Just some juice or water for me, thank you.~
 @1430 = ~I couldn't possibly. Thanks, though.~
 @1431 = ~Neither do I, heh. How about a drink? What's your poison, dearest <CHARNAME>? Wine? Ale? Juice? Some bizarre Waterdhavian concoction, perhaps?~
@@ -1438,7 +1438,7 @@
 @1437 = ~Mmm... I think I could manage that.~
 @1438 = ~Well, you may be, but I'm not. And what's a good sensual massage without something to make it interesting?~
 @1439 = ~Alright, I'm in. I've always wanted to try licking whipped cream from someone's stomach...~
-@1440 = ~It'a a sensual massage. There's plenty of other things we can do to make it interesting, trust me. (wink)~
+@1440 = ~It's a sensual massage. There's plenty of other things we can do to make it interesting, trust me. (wink)~
 @1441 = ~Not tonight, Arath.~
 @1442 = ~I'm not interested in you that way, Arath.~
 @1443 = ~Well? Will you?~
@@ -1561,7 +1561,7 @@ and how he has nothing but stubble."~
 @1556 = ~Oh. Ohhh. Sweet merciful gods. I'm dead, aren't I? You pulled me with you when you died. I can't believe you, <CHARNAME>. Honestly!~
 @1557 = ~Let's just... get this over with. Whatever it is. And hope someone revives us soon.~
 @1558 = ~It's time for this to end, Irenicus! We killed you once, and we'll do it again! Permanently, this time!~
-@1559 = ~Arath, the irreverant, complex Athkatlan druid, has promised to see your quest though. But he has a life yet to live, and many accomplishments yet to achieve.~
+@1559 = ~Arath, the irreverent, complex Athkatlan druid, has promised to see your quest through. But he has a life yet to live, and many accomplishments yet to achieve.~
 @1560 = ~You shouldn't risk your life for this, Arath. This is my fight, not yours.~
 @1561 = ~You've seen what Irenicus can do. I don't want you to endanger yourself any further on my behalf.~
 @1562 = ~Are you sure you're ready for this, Arath? I need you at your best if we're going to win this.~
@@ -1658,7 +1658,7 @@ Bodhi appeared in an ambush shortly before I reached her haven, warning me that 
 @1651 = ~The Final Battle with Bodhi.
 
 Bodhi has turned Arath into a vampire!  Or... or very nearly.  The process may not have been completed in the short time Bodhi has had him.  Hopefully something can be done or I will have lost him.  Perhaps the elven war sage might know some way of restoration... or Elhan...~
-@1652 = ~An interesting ploy, though I am sure his fate will still serve as an example, whether you wish her back or not.~
+@1652 = ~An interesting ploy, though I am sure his fate will still serve as an example, whether you wish him back or not.~
 @1653 = ~As you wish, Mistress Bodhi.~
 @1654 = ~Don't you see, <CHARNAME>?  He is not even fully turned and he has betrayed you.  Prepare to die at your lover's hand!~
 @1655 = ~Elhan!  I've the half vampire body of Arath here because of you!  You'll tell me now!~
@@ -1937,7 +1937,7 @@ While we investigated the old slaver stockade, Bylanna's agents found the locati
 @1914 = ~<CHARNAME>, he planned the operation. The slaves, the mine... he must have planned it years ago. Before his death. And someone is enacting it.~
 @1915 = ~Godsdamnit! I thought I had escaped the shadow of his idiocy when we killed the slavers last time! How does he keep following me?!~
 @1916 = ~Calm down. There's no point in getting angry about it. We have to work out what to do next.~
-@1917 = ~Sometimes the legacy of our fathers haunts us in ways even do don't understand.~
+@1917 = ~Sometimes the legacy of our fathers haunts us in ways even we don't understand.~
 @1918 = ~We don't have time for this. What do the plans say?~
 @1919 = ~Apparently even beyond the grave!~
 @1920 = ~Okay. I just need a minute.~
