@@ -3127,7 +3127,7 @@ END
 
 // LT 10
 IF ~Global("LK#ArathLovetalks","GLOBAL",20)~ l10
-  SAY @1032
+  SAY @2165
   ++ @1033 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l10.1
   ++ @1034 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l10.2
   ++ @1035 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l10.1
