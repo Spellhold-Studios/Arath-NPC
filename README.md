@@ -23,7 +23,7 @@
 
 ## <a name="intro" id="intro"></a>Overview
 
-Arath is a very complex, self-assured, humorous and hedonistic druid who cares for little else beyond himself and his love for nature. He loves the human form, both male and female, and isn't afraid to be direct about what he wants -- though he's not always successful in gettin git, much to his chagrin. He has a passionate hate for aberrations, the undead and anything else that falls beyond the natural scheme of things, and he has some rather complex and occasionally contradictory beliefs.
+Arath is a very complex, self-assured, humorous and hedonistic druid who cares for little else beyond himself and his love for nature. He loves the human form, both male and female, and isn't afraid to be direct about what he wants -- though he's not always successful in getting it, much to his chagrin. He has a passionate hate for aberrations, the undead and anything else that falls beyond the natural scheme of things, and he has some rather complex and occasionally contradictory beliefs.
 
 Arath includes both friendship and romance dialogues throughout SoA & TOB.
 
