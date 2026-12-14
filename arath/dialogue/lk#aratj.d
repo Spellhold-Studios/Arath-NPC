@@ -1144,10 +1144,10 @@ END
 
 IF ~~ a10.10
   SAY @365
-  ++ @366 + a10.12
-  ++ @367 + a10.12
-  ++ @368 + a10.12
-  ++ @369 + a10.12
+  ++ @366 DO ~SetGlobal("LK#ArathPromise","GLOBAL",1)~ + a10.12
+  ++ @367 DO ~SetGlobal("LK#ArathPromise","GLOBAL",1)~ + a10.12
+  ++ @368 DO ~SetGlobal("LK#ArathPromise","GLOBAL",1)~ + a10.12
+  ++ @369 DO ~SetGlobal("LK#ArathPromise","GLOBAL",1)~ + a10.12
 END
 
 IF ~~ a10.11
@@ -1257,7 +1257,7 @@ END
 
 
 // Plot: Sahuagin City
-IF ~Global("LK#ArathSahuagin","GLOBAL",2)~ a13.
+IF ~AreaCheck("AR2300") Global("LK#ArathSahuagin","GLOBAL",2)~ a13.
   SAY @408
   ++ @409 DO ~SetGlobal("LK#ArathSahuagin","GLOBAL",3) SetGlobal("LK#ArathBreak","GLOBAL",1)~ + a13.1
   ++ @410 DO ~SetGlobal("LK#ArathSahuagin","GLOBAL",3) SetGlobal("LK#ArathBreak","GLOBAL",1)~ + a13.2
@@ -1571,33 +1571,47 @@ IF ~~ a18.6
   ++ @520 + a18.9
   ++ @521 + a18.10
   ++ @522 + a18.11
-  ++ @523 + a18.12
+  + ~Global("LK#ArathPromise","GLOBAL",0)~ + @523 + a18.thanks
+  + ~Global("LK#ArathPromise","GLOBAL",1)~ + @523 + a18.12
 END
 
 IF ~~ a18.7
   SAY @524
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
 
 IF ~~ a18.8
   SAY @525
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
 
 IF ~~ a18.9
   SAY @526
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
 
 IF ~~ a18.10
   SAY @527
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
 
 IF ~~ a18.11
   SAY @528
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
+IF ~~ a18.thanks
+  SAY @2162
+  + ~OR(4) PartyHasItem("miscbl") PartyHasItem("miscbm") PartyHasItem("miscbn") PartyHasItem("miscbo")~ + @530 + a18.13
+  ++ @533 + a18.14
+  ++ @534 + a18.14
+  ++ @535 + a18.15
+END
+
 IF ~~ a18.12
   SAY @529
   + ~OR(4) PartyHasItem("miscbl") PartyHasItem("miscbm") PartyHasItem("miscbn") PartyHasItem("miscbo")~ + @530 + a18.13
@@ -4395,7 +4409,7 @@ InParty("Arath")
 RandomNum(2,1)
 Global("LK#Arath_bftown3","LOCALS",0)~ THEN BFTOWN3 LK#Arath_bftown3
   @1486
-  DO ~SetGlobal("LK#Arathbftown3","LOCALS",1)~
+  DO ~SetGlobal("LK#Arath_bftown3","LOCALS",1)~
   == LK#ARATJ @1487
   == BFTOWN3 @1488
   == LK#ARATJ @1489
@@ -4564,6 +4578,7 @@ InParty("Arath")
 RandomNum(2,2)
 Global("LK#Arath_dmtown2","LOCALS",0)~ THEN DMTOWN2 LK#Arath_dmtown2
   @1534
+  DO ~SetGlobal("LK#Arath_dmtown2","LOCALS",1)~
   == LK#ARATJ @1535
   == DMTOWN2 @1536
 EXIT
@@ -4589,6 +4604,7 @@ InParty("Arath")
 RandomNum(2,2)
 Global("LK#Arath_ftown7","LOCALS",0)~ THEN FTOWN7 LK#Arath_ftown7
   @1542
+  DO ~SetGlobal("LK#Arath_ftown7","LOCALS",1)~
   == LK#ARATJ @1543
   == FTOWN7 @1544
   == LK#ARATJ @1545
@@ -4743,7 +4759,7 @@ I_C_T YOSHJ 113 LK#Arath_yoshbetray
 END
 
 INTERJECT Player1 3 LK#Arath_slayer1
-  == LK#ARATJ IF ~InParty("Arath") !Global("AerieRomanceActive","GLOBAL",2) !Global("AnomenRomanceActive","GLOBAL",2) !Global("JaheiraRomanceActive","GLOBAL",2) !Global("ViconiaRomanceActive","GLOBAL",2) OR(2) Global("LK#ArathRomanceActive","GLOBAL",1)~ THEN
+  == LK#ARATJ IF ~InParty("Arath") !Global("AerieRomanceActive","GLOBAL",2) !Global("AnomenRomanceActive","GLOBAL",2) !Global("JaheiraRomanceActive","GLOBAL",2) !Global("ViconiaRomanceActive","GLOBAL",2) OR(2) Global("LK#ArathRomanceActive","GLOBAL",1) Global("LK#ArathRomanceActive","GLOBAL",2)~ THEN
   @1592
 END
   ++ @1593 EXTERN LK#ARATJ LK#Arath_slayer1_1

@@ -843,7 +843,7 @@ IF WEIGHT #4 ~InParty(Myself)
     !StateCheck(Player1,CD_STATE_NOTVALID)
     CombatCounter(0)
     !Detect([ENEMY])
-    Global("LK#ArathBhaal","GLOBAL",9)
+    Global("LK#ArathBhaalspawn","GLOBAL",9)
     Global("LK#ArathHair","GLOBAL",0)~ a16
   SAY @362
   = @363

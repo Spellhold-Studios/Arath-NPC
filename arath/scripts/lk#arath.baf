@@ -319,6 +319,7 @@ END
 
 
 // Scenery: On Being Raised... Again
+// State 3 waits for another death. BALDUR sets 6 when it happens.
 IF
     InParty(Myself)
     See(Player1)
@@ -326,7 +327,8 @@ IF
     !StateCheck(Player1,CD_STATE_NOTVALID)
     CombatCounter(0)
     !Detect([ENEMY])
-    Global("LK#ArathRaised","GLOBAL",3)
+    Global("LK#ArathRaised","GLOBAL",6)
+    RealGlobalTimerExpired("LK#ArathRaisedTimerThing","GLOBAL")
 THEN
   RESPONSE #100
     SetGlobal("LK#ArathRaised","GLOBAL",4)
@@ -557,6 +559,7 @@ END
 IF
     InParty(Myself)
     See(Player1)
+    AreaCheck("AR2300")
     Global("LK#ArathSahuagin","GLOBAL",1)
     RealGlobalTimerExpired("LK#ArathSahuaginTimer","GLOBAL")
 THEN
@@ -567,7 +570,7 @@ END
 IF
     InParty(Myself)
     See(Player1)
-    AreaCheck("AR1404")
+    AreaCheck("AR2300")
     !StateCheck(Myself,CD_STATE_NOTVALID)
     !StateCheck(Player1,CD_STATE_NOTVALID)
     CombatCounter(0)
