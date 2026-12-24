@@ -5,7 +5,7 @@
 BACKUP ~arath/backup~
 //AUTHOR ~K'aeloree (kae@spellholdstudios.net)~
 SUPPORT ~http://www.shsforums.net/forum/624-arath/~
-VERSION ~v6~ 
+VERSION ~v7~ 
 README ~arath/arath_readme.html~
 //MODDER
 
@@ -45,7 +45,7 @@ LANGUAGE ~English~
 LANGUAGE ~Russian (by Ghyn)~
          ~russian~
          ~arath/translations/russian/setup.tra~
-LANGUAGE ~Schinese~
+LANGUAGE ~Simplified Chinese (translation by DiabloIORI)~
          ~schinese~
          ~arath/translations/schinese/setup.tra~
 
