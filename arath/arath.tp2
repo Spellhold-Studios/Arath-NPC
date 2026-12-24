@@ -386,6 +386,7 @@ COPY ~arath/epilogues/lk#arat.2da~ ~override/lk#arat3.2da~
   
 
 // Compiling dialogue...
+COMPILE ~arath/dialogue/lk#argrove.d~
 COMPILE ~arath/dialogue/lk#arath.d~
 COMPILE EVALUATE_BUFFER ~arath/dialogue/lk#aratj.d~
 COMPILE EVALUATE_BUFFER ~arath/dialogue/blk#arat.d~
