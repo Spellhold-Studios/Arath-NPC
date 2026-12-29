@@ -1144,10 +1144,10 @@ END
 
 IF ~~ a10.10
   SAY @365
-  ++ @366 + a10.12
-  ++ @367 + a10.12
-  ++ @368 + a10.12
-  ++ @369 + a10.12
+  ++ @366 DO ~SetGlobal("LK#ArathPromise","GLOBAL",1)~ + a10.12
+  ++ @367 DO ~SetGlobal("LK#ArathPromise","GLOBAL",1)~ + a10.12
+  ++ @368 DO ~SetGlobal("LK#ArathPromise","GLOBAL",1)~ + a10.12
+  ++ @369 DO ~SetGlobal("LK#ArathPromise","GLOBAL",1)~ + a10.12
 END
 
 IF ~~ a10.11
@@ -1257,7 +1257,7 @@ END
 
 
 // Plot: Sahuagin City
-IF ~Global("LK#ArathSahuagin","GLOBAL",2)~ a13.
+IF ~AreaCheck("AR2300") Global("LK#ArathSahuagin","GLOBAL",2)~ a13.
   SAY @408
   ++ @409 DO ~SetGlobal("LK#ArathSahuagin","GLOBAL",3) SetGlobal("LK#ArathBreak","GLOBAL",1)~ + a13.1
   ++ @410 DO ~SetGlobal("LK#ArathSahuagin","GLOBAL",3) SetGlobal("LK#ArathBreak","GLOBAL",1)~ + a13.2
@@ -1571,33 +1571,47 @@ IF ~~ a18.6
   ++ @520 + a18.9
   ++ @521 + a18.10
   ++ @522 + a18.11
-  ++ @523 + a18.12
+  + ~Global("LK#ArathPromise","GLOBAL",0)~ + @523 + a18.thanks
+  + ~Global("LK#ArathPromise","GLOBAL",1)~ + @523 + a18.12
 END
 
 IF ~~ a18.7
   SAY @524
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
 
 IF ~~ a18.8
   SAY @525
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
 
 IF ~~ a18.9
   SAY @526
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
 
 IF ~~ a18.10
   SAY @527
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
 
 IF ~~ a18.11
   SAY @528
+  IF ~Global("LK#ArathPromise","GLOBAL",0)~ + a18.thanks
   IF ~~ + a18.12
 END
+IF ~~ a18.thanks
+  SAY @2162
+  + ~OR(4) PartyHasItem("miscbl") PartyHasItem("miscbm") PartyHasItem("miscbn") PartyHasItem("miscbo")~ + @530 + a18.13
+  ++ @533 + a18.14
+  ++ @534 + a18.14
+  ++ @535 + a18.15
+END
+
 IF ~~ a18.12
   SAY @529
   + ~OR(4) PartyHasItem("miscbl") PartyHasItem("miscbm") PartyHasItem("miscbn") PartyHasItem("miscbo")~ + @530 + a18.13
@@ -2283,7 +2297,7 @@ END
 
 IF ~~ l1.8
   SAY @753
-  IF ~~ DO ~SetGlobal("LK#ArathRomance","GLOBAL",3)~ EXIT
+  IF ~~ DO ~SetGlobal("LK#ArathRomanceActive","GLOBAL",3)~ EXIT
 END
 
 IF ~~ l1.9
@@ -2378,9 +2392,9 @@ END
 
 IF ~~ l4.9
   SAY @788
-  ++ @789 + l4.12
+  ++ @789 DO ~SetGlobal("LK#ArathRomanceActive","GLOBAL",3)~ + l4.12
   ++ @790 + l4.13
-  ++ @771 + l4.14
+  ++ @771 DO ~SetGlobal("LK#ArathRomanceActive","GLOBAL",3)~ + l4.14
 END
 
 IF ~~ l4.10
@@ -2775,7 +2789,7 @@ IF ~Global("LK#ArathLovetalks","GLOBAL",14) Gender(Player1,FEMALE)~ l7a
   ++ @922 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l7.3a
   ++ @923 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l7.6
   ++ @924 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l7.4
-  + ~Global("LK#ArathSex","GLOBAL",1)~ + @925 + l7.x
+  + ~GlobalGT("LK#ArathSex","GLOBAL",0)~ + @925 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l7.x
 END
 
 IF ~Global("LK#ArathLovetalks","GLOBAL",14) Gender(Player1,MALE)~ l7b
@@ -2833,22 +2847,22 @@ END
 IF ~~ l7.6
   SAY @937
   ++ @938 + l7.7
-  + ~!Global("LK#ArathSex","GLOBAL",1) Global("LK#ArathPCVirgin","GLOBAL",1)~ + @939 + l7.8a
-  + ~!Global("LK#ArathSex","GLOBAL",1) !Global("LK#ArathPCVirgin","GLOBAL",1)~ + @939 + l7.8b
-  + ~Global("LK#ArathSex","GLOBAL",1)~ + @939 + l7.8c
+  + ~Global("LK#ArathSex","GLOBAL",0) Global("LK#ArathPCVirgin","GLOBAL",1)~ + @939 + l7.8a
+  + ~Global("LK#ArathSex","GLOBAL",0) !Global("LK#ArathPCVirgin","GLOBAL",1)~ + @939 + l7.8b
+  + ~GlobalGT("LK#ArathSex","GLOBAL",0)~ + @939 + l7.8c
   ++ @940 + l7.9
-  + ~Global("LK#ArathSex","GLOBAL",1)~ + @941 + l7.10
-  + ~!Global("LK#ArathSex","GLOBAL",1)~ + @942 + l7.10
-  + ~Global("LK#ArathSex","GLOBAL",1)~ + @943 + l7.11
-  + ~!Global("LK#ArathSex","GLOBAL",1) Gender(Player1,MALE)~ + @944 + l7.12a
-  + ~!Global("LK#ArathSex","GLOBAL",1) Gender(Player1,FEMALE)~ + @944 + l7.12b
+  + ~GlobalGT("LK#ArathSex","GLOBAL",0)~ + @941 + l7.10
+  + ~Global("LK#ArathSex","GLOBAL",0)~ + @942 + l7.10
+  + ~GlobalGT("LK#ArathSex","GLOBAL",0)~ + @943 + l7.11
+  + ~Global("LK#ArathSex","GLOBAL",0) Gender(Player1,MALE)~ + @944 + l7.12a
+  + ~Global("LK#ArathSex","GLOBAL",0) Gender(Player1,FEMALE)~ + @944 + l7.12b
 END
 
 IF ~~ l7.7
   SAY @945
-  IF ~!Global("LK#ArathSex","GLOBAL",1) Global("LK#ArathPCVirgin","GLOBAL",1)~ + l7.8a
-  IF ~!Global("LK#ArathSex","GLOBAL",1) !Global("LK#ArathPCVirgin","GLOBAL",1)~ + l7.8b
-  IF ~Global("LK#ArathSex","GLOBAL",1)~ + l7.8c
+  IF ~Global("LK#ArathSex","GLOBAL",0) Global("LK#ArathPCVirgin","GLOBAL",1)~ + l7.8a
+  IF ~Global("LK#ArathSex","GLOBAL",0) !Global("LK#ArathPCVirgin","GLOBAL",1)~ + l7.8b
+  IF ~GlobalGT("LK#ArathSex","GLOBAL",0)~ + l7.8c
 END
 
 IF ~~ l7.8a
@@ -3060,7 +3074,7 @@ END
 IF ~~ l9.4
   SAY @1014
   ++ @1015 + l9.5
-  + ~Global("LK#ArathSex","GLOBAL",1)~ + @1016 + l9.6
+  + ~GlobalGT("LK#ArathSex","GLOBAL",0)~ + @1016 + l9.6
   ++ @51 + l9.7
   ++ @1017 + l9.8
   ++ @1018 + l9.9
@@ -3113,7 +3127,7 @@ END
 
 // LT 10
 IF ~Global("LK#ArathLovetalks","GLOBAL",20)~ l10
-  SAY @1032
+  SAY @2165
   ++ @1033 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l10.1
   ++ @1034 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l10.2
   ++ @1035 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l10.1
@@ -3271,25 +3285,37 @@ END
 
 IF ~~ l12.5
   SAY @1095
+  IF ~Global("LK#ArathSex","GLOBAL",0)~ + l12.noSex
   IF ~~ + l12.8
 END
 
 IF ~~ l12.6
   SAY @1096
+  IF ~Global("LK#ArathSex","GLOBAL",0)~ + l12.noSex
   IF ~~ + l12.8
 END
 
 IF ~~ l12.7
   SAY @1097
   = @1098
+  IF ~Global("LK#ArathSex","GLOBAL",0)~ + l12.noSex
   IF ~~ + l12.8
 END
 
 IF ~~ l12.8
   SAY @1099
-  = @1100
+  IF ~~ + l12.reply
+END
+
+IF ~~ l12.noSex
+  SAY @2161
+  IF ~~ + l12.reply
+END
+
+IF ~~ l12.reply
+  SAY @1100
   ++ @1101 + l12.9
-  ++ @1102 + l12.10
+  + ~GlobalGT("LK#ArathSex","GLOBAL",0)~ + @1102 + l12.10
   ++ @1103 + l12.11
   ++ @1104 + l12.12
   ++ @1105 + l12.13
@@ -3393,8 +3419,8 @@ IF ~Global("LK#ArathLovetalks","GLOBAL",28)~ l14
   SAY @1135
   ++ @1136 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l14.4
   ++ @1137 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l14.1
-  + ~OR(2) CheckStatGT(Player1,12,INT) CheckStatGT(Player1,12,WIS)~ + @1138 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l12.2
-  ++ @1139 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l12.3
+  + ~OR(2) CheckStatGT(Player1,12,INT) CheckStatGT(Player1,12,WIS)~ + @1138 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l14.2
+  ++ @1139 DO ~IncrementGlobal("LK#ArathLovetalks","GLOBAL",1) RealSetGlobalTimer("LK#ArathLovetalkTimer","GLOBAL",3600)~ + l14.3
 END
 
 IF ~~ l14.1
@@ -4026,7 +4052,7 @@ END
 // sex scenes
 
 // In forest
-IF ~Global("LK#ArathForestSex","GLOBAL",1)~ s1
+IF ~Global("LK#ArathForestSex","GLOBAL",1) OR(2) Global("LK#ArathRomanceActive","GLOBAL",1) Global("LK#ArathRomanceActive","GLOBAL",2)~ s1
   SAY @1369
   = @1370
   = @1371
@@ -4050,7 +4076,7 @@ IF ~~ s1.2
   ++ @1376 + s1.4
   ++ @1377 + s1.5
   ++ @1378 + s1.3
-  ++ @1379 + s1.3
+  ++ @1379 + s1.4
   ++ @1380 + s1.3
   ++ @1381 + s1.9
 END
@@ -4108,7 +4134,7 @@ IF ~~ s1.11
   SAY @1400
   ++ @1208 + s1.12
   ++ @1401 + s1.6
-  ++ @1402 + s1.8
+  ++ @1402 + s1.4
 END
 
 IF ~~ s1.12
@@ -4118,7 +4144,7 @@ END
 
 
 // In inn
-IF ~Global("LK#ArathInnSex","GLOBAL",1)~ s2
+IF ~Global("LK#ArathInnSex","GLOBAL",1) OR(2) Global("LK#ArathRomanceActive","GLOBAL",1) Global("LK#ArathRomanceActive","GLOBAL",2)~ s2
   SAY @1404
   ++ @1405 DO ~SetGlobal("LK#ArathInnSex","GLOBAL",2) SetGlobal("LK#ArathBreak","GLOBAL",1)~ + s2.1
   ++ @1406 DO ~SetGlobal("LK#ArathInnSex","GLOBAL",2) SetGlobal("LK#ArathBreak","GLOBAL",1)~ + s2.1
@@ -4287,11 +4313,18 @@ END
 IF ~~ s2.25
   SAY @1464
   = @1459
-  IF ~~ DO ~RestParty()~ EXIT
+  IF ~~ DO ~SetGlobal("LK#ArathRomanceActive","GLOBAL",3) RestParty()~ EXIT
 END
 
 
-IF ~Global("LK#ArathRomKill","GLOBAL",2)~ rk1
+IF ~Global("LK#ArathRomKill","GLOBAL",2)
+    Global("LK#ArathRomanceActive","GLOBAL",1)
+    GlobalGT("LK#ArathLovetalks","GLOBAL",6)
+    OR(4)
+      Global("AerieRomanceActive","GLOBAL",2)
+      Global("AnomenRomanceActive","GLOBAL",2)
+      Global("JaheiraRomanceActive","GLOBAL",2)
+      Global("ViconiaRomanceActive","GLOBAL",2)~ rk1
   SAY @1465
   IF ~Global("AnomenRomanceActive","GLOBAL",2)~ + rk.ano
   IF ~Global("AerieRomanceActive","GLOBAL",2)~ + rk.aer
@@ -4376,7 +4409,7 @@ InParty("Arath")
 RandomNum(2,1)
 Global("LK#Arath_bftown3","LOCALS",0)~ THEN BFTOWN3 LK#Arath_bftown3
   @1486
-  DO ~SetGlobal("LK#Arathbftown3","LOCALS",1)~
+  DO ~SetGlobal("LK#Arath_bftown3","LOCALS",1)~
   == LK#ARATJ @1487
   == BFTOWN3 @1488
   == LK#ARATJ @1489
@@ -4545,6 +4578,7 @@ InParty("Arath")
 RandomNum(2,2)
 Global("LK#Arath_dmtown2","LOCALS",0)~ THEN DMTOWN2 LK#Arath_dmtown2
   @1534
+  DO ~SetGlobal("LK#Arath_dmtown2","LOCALS",1)~
   == LK#ARATJ @1535
   == DMTOWN2 @1536
 EXIT
@@ -4570,6 +4604,7 @@ InParty("Arath")
 RandomNum(2,2)
 Global("LK#Arath_ftown7","LOCALS",0)~ THEN FTOWN7 LK#Arath_ftown7
   @1542
+  DO ~SetGlobal("LK#Arath_ftown7","LOCALS",1)~
   == LK#ARATJ @1543
   == FTOWN7 @1544
   == LK#ARATJ @1545
@@ -4724,7 +4759,7 @@ I_C_T YOSHJ 113 LK#Arath_yoshbetray
 END
 
 INTERJECT Player1 3 LK#Arath_slayer1
-  == LK#ARATJ IF ~InParty("Arath") !Global("AerieRomanceActive","GLOBAL",2) !Global("AnomenRomanceActive","GLOBAL",2) !Global("JaheiraRomanceActive","GLOBAL",2) !Global("ViconiaRomanceActive","GLOBAL",2) OR(2) Global("LK#ArathRomanceActive","GLOBAL",1)~ THEN
+  == LK#ARATJ IF ~InParty("Arath") !Global("AerieRomanceActive","GLOBAL",2) !Global("AnomenRomanceActive","GLOBAL",2) !Global("JaheiraRomanceActive","GLOBAL",2) !Global("ViconiaRomanceActive","GLOBAL",2) OR(2) Global("LK#ArathRomanceActive","GLOBAL",1) Global("LK#ArathRomanceActive","GLOBAL",2)~ THEN
   @1592
 END
   ++ @1593 EXTERN LK#ARATJ LK#Arath_slayer1_1
@@ -5364,14 +5399,14 @@ IF ~~ t3.14
 END
 
 IF ~~ t7.1
-  SAY @1817
+  SAY @2164
   = @1818
-  IF ~~ DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",1)~ EXIT
+  IF ~~ DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",1) GiveGoldForce(500) EraseJournalEntry(@1939)~ EXIT
 END
 
 IF ~~ t7.2
   SAY @1819
-  IF ~~ DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",2)~ EXIT
+  IF ~~ DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",2) EraseJournalEntry(@1939)~ EXIT
 END
 
 END
@@ -5475,8 +5510,8 @@ END
 
 IF ~~ t7.4
   SAY @1859
-  ++ @1860 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.5
-  ++ @1861 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.7
+  ++ @1860 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.5
+  ++ @1861 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.7
   ++ @1862 + t7.6
 END
 
@@ -5488,8 +5523,8 @@ END
 IF ~~ t7.6
   SAY @1864
   ++ @1865 + t7.8
-  ++ @1866 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.9
-  ++ @1867 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.5
+  ++ @1866 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.9
+  ++ @1867 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.5
 END
 
 IF ~~ t7.7
@@ -5499,7 +5534,7 @@ END
 
 IF ~~ t7.8
   SAY @1869
-  ++ @1870 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4)~ + t7.10
+  ++ @1870 DO ~SetGlobal("LK#ArathQuestQuicksilver","GLOBAL",4) EraseJournalEntry(@1939)~ + t7.10
   ++ @1871 + t7.11
   ++ @1872 + t7.11
 END
@@ -5731,7 +5766,7 @@ END
 
 IF ~~ t8.3
   SAY @1950
-  IF ~~ DO ~SetGlobal("ArathQuest_slavesfight","GLOBAL",1) SetGlobal("LK#AR1_talk","GLOBAL",1) EscapeAreaDestroy(3)~ EXIT
+  IF ~~ DO ~SetGlobal("LK#ArathQuest_slavesfight","GLOBAL",1) SetGlobal("LK#AR1_talk","GLOBAL",1) EscapeAreaDestroy(3)~ EXIT
 END
 
 IF ~~ t8.4
@@ -5814,8 +5849,9 @@ CHAIN IF ~NumTimesTalkedTo(0)~ THEN LK#ARBOS t9
   DO ~SetGlobal("LK#ArathQuest","GLOBAL",9) SetGlobal("LK#AR2_attack","LK#AR2",1) ActionOverride("LK#ARBOS",Enemy())~
 EXIT
 
-CHAIN IF ~Global("LK#ArathQuest","GLOBAL",9)~ THEN LK#ARBOS t10
+CHAIN IF ~Global("LK#ArathQuest","GLOBAL",9) Global("LK#ArathSurrender","LOCALS",0)~ THEN LK#ARBOS t10
   @1981
+  DO ~SetGlobal("LK#ArathSurrender","LOCALS",1)~
   == LK#ARATJ @1982
   == LK#ARBOS @1983
   == LK#ARATJ @1984
@@ -5850,7 +5886,7 @@ END
 
 APPEND LK#ARATJ
 
-IF ~Global("LK#ArathQuest","GLOBAL",9)~ t11
+IF ~Global("LK#ArathQuest","GLOBAL",9) AreaCheck("LK#AR1") OR(2) Dead("LK#ARBOS") Global("LK#ArathQuestInfo","GLOBAL",1)~ t11
   SAY @2003
   = @2004
   IF ~~ DO ~SetGlobal("LK#ArathQuest","GLOBAL",10)~ EXIT

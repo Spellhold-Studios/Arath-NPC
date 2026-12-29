@@ -10,6 +10,7 @@ END
 IF
     HPPercentLT(Myself,30)
     Global("LK#ArathQuest","GLOBAL",9)
+    Global("LK#ArathSurrender","LOCALS",0)
 THEN
   RESPONSE #100
     Dialogue(Player1)

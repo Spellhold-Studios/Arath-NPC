@@ -155,8 +155,10 @@ See("Arath")
 CombatCounter(0)
 Global("LK#ArathRomanceActive","GLOBAL",1)
 Global("AnomenRomanceActive","GLOBAL",1)
-Global("LK#ArathAnomenRom","GLOBAL",1)~ THEN BANOMEN an4
+GlobalGT("LK#ArathLovetalks","GLOBAL",8)
+Global("LK#ArathAnomenRom","GLOBAL",0)~ THEN BANOMEN an4
   @54
+  DO ~SetGlobal("LK#ArathAnomenRom","GLOBAL",1)~
   == LK#ARATJ @55
   == BANOMEN @56
   == LK#ARATJ @57
@@ -841,7 +843,7 @@ IF WEIGHT #4 ~InParty(Myself)
     !StateCheck(Player1,CD_STATE_NOTVALID)
     CombatCounter(0)
     !Detect([ENEMY])
-    Global("LK#ArathBhaal","GLOBAL",9)
+    Global("LK#ArathBhaalspawn","GLOBAL",9)
     Global("LK#ArathHair","GLOBAL",0)~ a16
   SAY @362
   = @363

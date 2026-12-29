@@ -5,7 +5,7 @@ BEGIN LK#ARMOM
 APPEND LK#AR25J
 
 // Sequential: How are you going?
-IF ~Global("LK#ArathToBTalks","GLOBAL",2)~ a1
+IF ~!Global("LK#ArathRomanceActive","GLOBAL",2) Global("LK#ArathToBTalks","GLOBAL",2)~ a1
   SAY @0
   ++ @1 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",3) RealSetGlobalTimer("LK#ArathToBTalksTimer","GLOBAL",3600)~ + a1.1
   ++ @2 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",3) RealSetGlobalTimer("LK#ArathToBTalksTimer","GLOBAL",3600)~ + a1.2
@@ -82,7 +82,7 @@ END
 
 
 // Sequential: Pocket Plane
-IF ~Global("LK#ArathToBTalks","GLOBAL",4)~ a2
+IF ~!Global("LK#ArathRomanceActive","GLOBAL",2) Global("LK#ArathToBTalks","GLOBAL",4)~ a2
   SAY @26
   ++ @27 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",5)~ + a2.1
   ++ @28 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",5)~ + a2.1
@@ -186,7 +186,7 @@ END
 
 
 // Sequential: The nature of good and evil, and remembering the dead
-IF ~Global("LK#ArathToBTalks","GLOBAL",6)~ a4
+IF ~!Global("LK#ArathRomanceActive","GLOBAL",2) Global("LK#ArathToBTalks","GLOBAL",6)~ a4
   SAY @64
   ++ @65 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",7)~ + a4.1
   ++ @66 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",7)~ + a4.2
@@ -307,7 +307,7 @@ END
 
 
 // Scenery: Self-consciousness in the face of divinity
-IF ~Global("LK#ArathToBTalks","GLOBAL",8)~ a5
+IF ~!Global("LK#ArathRomanceActive","GLOBAL",2) Global("LK#ArathToBTalks","GLOBAL",8)~ a5
   SAY @107
   ++ @108 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",9)~ + a5.1
   ++ @109 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",9)~ + a5.1
@@ -370,7 +370,7 @@ END
 
 
 // Plot: The Final Hug
-IF ~Global("LK#ArathToBTalks","GLOBAL",10)~ a6
+IF ~!Global("LK#ArathRomanceActive","GLOBAL",2) Global("LK#ArathToBTalks","GLOBAL",10)~ a6
   SAY @138
   ++ @139 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",11)~ + a6.1
   ++ @140 DO ~SetGlobal("LK#ArathToBTalks","GLOBAL",11)~ + a6.2
@@ -930,7 +930,7 @@ IF ~~ a9.7
 END
 
 // talk6. At night.
-IF ~Global("LK#ArathToBLovetalks","GLOBAL",12)~ a14
+IF ~Global("LK#ArathToBLovetalks","GLOBAL",12) Global("LK#ArathWraith","GLOBAL",4)~ a14
   SAY @346
   ++ @347 DO ~SetGlobal("LK#ArathToBLovetalks","GLOBAL",13) RealSetGlobalTimer("LK#ArathToBRomanceTimer","GLOBAL",3600)~ + a14.2
   ++ @348 DO ~SetGlobal("LK#ArathToBLovetalks","GLOBAL",13) RealSetGlobalTimer("LK#ArathToBRomanceTimer","GLOBAL",3600)~ + a14.2
@@ -1040,7 +1040,7 @@ IF ~~ a14.16
 END
 
 // Talk 7 - in place of hugging dialogue
-IF ~Global("LK#ArathToBLovetalks","GLOBAL",14)~ a12
+IF ~Global("LK#ArathToBLovetalks","GLOBAL",14) Global("LK#ArathWraith","GLOBAL",4)~ a12
   SAY @390
   ++ @391 DO ~SetGlobal("LK#ArathToBLovetalks","GLOBAL",15)~ + a12.1
   ++ @392 DO ~SetGlobal("LK#ArathToBLovetalks","GLOBAL",15)~ + a12.2
@@ -1266,7 +1266,7 @@ EXTEND_BOTTOM HGWRA01 18
 END
 
 EXTEND_BOTTOM HGWRA01 24
-  IF ~Global("LK#ArathRomanceActive","GLOBAL",2)~ DO ~ClearAllActions() StartCutSceneMode() StartCutScene("lk#arwr1")~ EXIT
+  IF ~Global("LK#ArathWraith","GLOBAL",1)~ DO ~ClearAllActions() StartCutSceneMode() StartCutScene("lk#arwr1")~ EXIT
 END
 
 CHAIN HGWRA01 wraith

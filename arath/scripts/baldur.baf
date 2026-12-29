@@ -9,10 +9,9 @@ END
 
 IF
     Dead("Arath")
-    RealGlobalTimerExpired("LK#ArathRaisedTimerThing","GLOBAL")
-    Global("LK#ArathRaised","GLOBAL",2)
+    Global("LK#ArathRaised","GLOBAL",3)
 THEN
   RESPONSE #100
-    SetGlobal("LK#ArathRaised","GLOBAL",3)
+    SetGlobal("LK#ArathRaised","GLOBAL",6)
 END
 

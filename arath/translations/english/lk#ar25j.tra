@@ -332,7 +332,7 @@
 @331  = ~What happens if you leave me? Or if you die? What do I do then?~
 @332  = ~You go on with your life, just like everybody else.~
 @333  = ~I'm not going to leave you, and I'm not going to die. Don't be ridiculous.~
-@334  = ~I don't want you to have to find out, do I suggest you stop behaving like a child, and act like an adult.~
+@334  = ~I don't want you to have to find out, so I suggest you stop behaving like a child, and act like an adult.~
 @335  = ~You're about to find out. We're done. I'm sick of this.~
 @336  = ~I don't want to lose you.~
 @337  = ~You're not going to. So stop worrying about it, and let's get on with our lives.~
@@ -386,7 +386,7 @@
 @385  = ~I suppose if I must.~
 @386  = ~Mmm... alright. Let's go.~
 @387  = ~Later, hmm? I think I can deal with that... lover<PRO_GIRLBOY>.~
-@388  = ~So I bare my heart to you and all I get is a pat on the backside? Come on, lover<PRO_GIRLBOY.~
+@388  = ~So I bare my heart to you and all I get is a pat on the backside? Come on, lover<PRO_GIRLBOY>.~
 @389  = ~Oh, alright then. But I'm getting one from you later, if it's the last thing I do. Come on.~
 @390  = ~Hold my hand?~
 @391  = ~Of course.~
@@ -453,8 +453,8 @@
 @452  = ~I just wish there could have been another way.~
 @453  = ~There's always another way. Some people just prefer to take the easy way out.~
 @454  = ~It didn't need to be that way, no. Not all of those people were Bhaalspawn.~
-@455  = ~If it helps, we would have had to hunt down them down anyway. The Bhaalspawn are a threat. I should know.~
-@456  = ~A little bit of violence and mayhem each day day keeps societal destruction and havok at bay.~
+@455  = ~If it helps, we would have had to hunt them down anyway. The Bhaalspawn are a threat. I should know.~
+@456  = ~A little bit of violence and mayhem each day keeps societal destruction and havoc at bay.~
 @457  = ~It happened, it was bad, there's no reason to dwell on it.~
 @458  = ~Maybe.~
 @459  = ~No, they weren't, but... is it somehow justified anyway?~
@@ -462,7 +462,7 @@
 @461  = ~I know. I'm just... stuck on it, you know?~
 @462  = ~Did you make that up just then? That's pretty impressive. Not sure how correct it is, but it sounds good.~
 @463  = ~I guess you're right. I'm just... stuck on it, you know?~
-@464  = ~Anyway. Didn't meant to get all deep and melancholic there. I'll be alright.~
+@464  = ~Anyway. Didn't mean to get all deep and melancholic there. I'll be alright.~
 @465  = ~What of the inevitable pain you must give to the one you love? The druid, Arath.~
 @466  = ~<CHARNAME> wouldn't hurt me, ghost. Don't be ridiculous.~
 @467  = ~Ridiculous, is it? <PRO_HESHE> will leave you, one way or another. Just like all the others.~

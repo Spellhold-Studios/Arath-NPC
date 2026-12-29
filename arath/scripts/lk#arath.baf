@@ -319,6 +319,7 @@ END
 
 
 // Scenery: On Being Raised... Again
+// State 3 waits for another death. BALDUR sets 6 when it happens.
 IF
     InParty(Myself)
     See(Player1)
@@ -326,7 +327,8 @@ IF
     !StateCheck(Player1,CD_STATE_NOTVALID)
     CombatCounter(0)
     !Detect([ENEMY])
-    Global("LK#ArathRaised","GLOBAL",3)
+    Global("LK#ArathRaised","GLOBAL",6)
+    RealGlobalTimerExpired("LK#ArathRaisedTimerThing","GLOBAL")
 THEN
   RESPONSE #100
     SetGlobal("LK#ArathRaised","GLOBAL",4)
@@ -557,6 +559,7 @@ END
 IF
     InParty(Myself)
     See(Player1)
+    AreaCheck("AR2300")
     Global("LK#ArathSahuagin","GLOBAL",1)
     RealGlobalTimerExpired("LK#ArathSahuaginTimer","GLOBAL")
 THEN
@@ -567,7 +570,7 @@ END
 IF
     InParty(Myself)
     See(Player1)
-    AreaCheck("AR1404")
+    AreaCheck("AR2300")
     !StateCheck(Myself,CD_STATE_NOTVALID)
     !StateCheck(Player1,CD_STATE_NOTVALID)
     CombatCounter(0)
@@ -954,22 +957,37 @@ THEN
     IncrementGlobal("LK#ArathLovetalks","GLOBAL",1)
 END
 
+// Cancel a pending conflict if either relationship changed.
 IF
-    InParty(Myself)
-    Global("LK#ArathInnSex","GLOBAL",2)
-    GlobalLT("LK#ArathSex","GLOBAL",1)
-    OR(2) 
-      Global("LK#ArathRomanceActive","GLOBAL",1)
-      Global("LK#ArathRomanceActive","GLOBAL",2)
+    OR(2)
+      Global("LK#ArathRomKill","GLOBAL",1)
+      Global("LK#ArathRomKill","GLOBAL",2)
+    OR(2)
+      !Global("LK#ArathRomanceActive","GLOBAL",1)
+      GlobalLT("LK#ArathLovetalks","GLOBAL",7)
 THEN
   RESPONSE #100
-    SetGlobal("LK#ArathRomanceActive","GLOBAL",3)
+    SetGlobal("LK#ArathRomKill","GLOBAL",0)
+END
+
+IF
+    OR(2)
+      Global("LK#ArathRomKill","GLOBAL",1)
+      Global("LK#ArathRomKill","GLOBAL",2)
+    !Global("AerieRomanceActive","GLOBAL",2)
+    !Global("AnomenRomanceActive","GLOBAL",2)
+    !Global("JaheiraRomanceActive","GLOBAL",2)
+    !Global("ViconiaRomanceActive","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("LK#ArathRomKill","GLOBAL",0)
 END
 
 // Romance kills
 IF
     InParty(Myself)
     Global("LK#ArathRomanceActive","GLOBAL",1)
+    GlobalGT("LK#ArathLovetalks","GLOBAL",6)
     OR(4)
       Global("AerieRomanceActive","GLOBAL",2)
       Global("AnomenRomanceActive","GLOBAL",2)
@@ -985,6 +1003,12 @@ END
 IF
     InParty(Myself)
     Global("LK#ArathRomanceActive","GLOBAL",1)
+    GlobalGT("LK#ArathLovetalks","GLOBAL",6)
+    OR(4)
+      Global("AerieRomanceActive","GLOBAL",2)
+      Global("AnomenRomanceActive","GLOBAL",2)
+      Global("JaheiraRomanceActive","GLOBAL",2)
+      Global("ViconiaRomanceActive","GLOBAL",2)
     Global("LK#ArathRomKill","GLOBAL",1)
     RealGlobalTimerExpired("LK#ArathRomKillTimer","GLOBAL")
 THEN
@@ -999,6 +1023,13 @@ IF
     !StateCheck(Player1,CD_STATE_NOTVALID)
     CombatCounter(0)
     !See([ENEMY])
+    Global("LK#ArathRomanceActive","GLOBAL",1)
+    GlobalGT("LK#ArathLovetalks","GLOBAL",6)
+    OR(4)
+      Global("AerieRomanceActive","GLOBAL",2)
+      Global("AnomenRomanceActive","GLOBAL",2)
+      Global("JaheiraRomanceActive","GLOBAL",2)
+      Global("ViconiaRomanceActive","GLOBAL",2)
     Global("LK#ArathRomKill","GLOBAL",2)
 THEN
   RESPONSE #100
@@ -1180,6 +1211,9 @@ IF
     !See([ENEMY])
     AreaCheck("LK#AR1")
     Global("LK#ArathQuest","GLOBAL",9)
+    OR(2)
+      Dead("LK#ARBOS")
+      Global("LK#ArathQuestInfo","GLOBAL",1)
 THEN
   RESPONSE #100
     MoveToObject(Player1)
